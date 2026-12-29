@@ -5,7 +5,7 @@ const entradasDiario = [
         titulo: "Introducción",
         contenido: [
             "Hola, mi niña.",
-            "Al fin han pasado esos horribles 6 meses, y por fin puedes leer este diario que hice especialmente para ti, con todo mi amor y paciencia, disfruta de leer y si tienes dudas de algo, ya sabes que me puedes decir y yo te explico, aunque no se si me entiendas, pero bueno, lo intentaremos.",
+            "Al fin han pasado esos horribles 6 meses, y por fin puedes leer este diario que hice especialmente para ti, con todo mi amor y paciencia, disfruta de leer y si tienes dudas de algo, ya sabes que me puedes decir y yo te explico, aunque no se si me entiendas, pero bueno, lo intentaré.",
         ],
         nivelExtrano: 1
     },
@@ -16,18 +16,8 @@ const entradasDiario = [
         contenido: [
             "Este diario lo escribí dirigiéndome a ti, contándote las cosas que me pasan a mi manera.",
             "Todas las imágenes se encuentran en la parte de abajo.",
-            "Al final del texto hay un medidor de 'te extraño', el cual va del 1 al 10 y se entiende de la siguiente manera:",
-            "1: Apenas te pensé",
-            "2: Te tuve presente en detalles del día",
-            "3: Me pregunté cómo te estarás sintiendo hoy",
-            "4: Me dieron muchas ganas de contarte mis cosas",
-            "5: Me hizo mucha falta tu compañía",
-            "6: Me pesó no poder estar ahí contigo",
-            "7: Se me hizo especialmente difícil la espera",
-            "8: Se me hizo un nudo en la garganta pensando en ti",
-            "9: Me ganó la angustia por no poder abrazarte",
-            "10: Lloré por ti",
-            "Un número bajo no significa que te ame menos, simplemente significa que no me sentí tan mal por no poder estar contigo.",
+            "Al final del texto hay un medidor de 'te extraño', el cual va del 1 al 10",
+            "un numero bajo no significa que ya no te ame, si no que lo que marca es cuanto te pensé durante el dia, si dice que es bajo significa que, lo mas probable, estuve tan ocupad que no pude pensar en ti como se debia",
         ],
         nivelExtrano: 1
     },
@@ -49,9 +39,9 @@ const entradasDiario = [
             "Casi lloro en el camino a la uni pero me logré tranquilizar, pero ahorita de noche sí lloré mucho, te extraño mucho",
         ],
         imagenes: [
-            "src/img/los estados del cri.jpg",
             "src/img/mi foto.jpg",
-            "src/img/la conversacion con el termometro achocolatado.jpg",
+            "src/img/termometro achocolatado.png",
+            "src/img/tarot.jpg"
         ],
         nivelExtrano: 10
     },
@@ -73,9 +63,9 @@ const entradasDiario = [
             "Hoy hubo una luna que me encanta, la misma que te digo que me da miedo, pero me encanta, se llama “Luna Creciente Cóncava”",
         ],
         imagenes: [
-            "src/img/ashley en telegram le intereso xd.jpg",
-            "src/img/la mascota de racha que tiene muchisima ropa.jpg",
-            "src/img/foto fallida de la luna.jpg",
+            "src/img/ashley telegram.jpg",
+            "src/img/mascota racha.jpg",
+            "src/img/foto luna.jpg",
         ],
         nivelExtrano: 10
     },
@@ -111,7 +101,7 @@ const entradasDiario = [
             "Hoy sentí mucha ansiedad por querer saber cómo estabas.",
         ],
         imagenes: [
-            "src/img/la ventana y la pared de superposicion.jpg",
+            "src/img/superposicion.jpg",
         ],
         nivelExtrano: 9
     },
@@ -131,7 +121,13 @@ const entradasDiario = [
             "Aunque solo te pensé de noche porque estuve muy ocupado, eso no significa que te extrañe poco, te extraño muchísimo mi niña y la incertidumbre de cómo estás me está haciendo mal, pero normalmente es de noche, de día no puedo pensarte tranquilo TE AMO MUCHISIMO MI NIÑA BONITA",
         ],
         imagenes: [
-            "src/img/loot pro con cara graciosa.jpg",
+            "src/img/loot pro cara.jpg",
+            "src/img/mi foto2.jpg",
+            "src/img/mi foto3.jpg",
+            "src/img/mi foto4.jpg",
+            "src/img/diploma.jpg",
+            "src/img/graduacion.jpg",
+            "src/img/llamada.jpg",
         ],
         nivelExtrano: 8
     },
@@ -149,7 +145,9 @@ const entradasDiario = [
         ],
         imagenes: [
             "src/img/te extraño grecia.jpg",
-            "src/img/tutorial de wikihow.jpg",
+            "src/img/wikihow original.jpg",
+            "src/img/wikihow osler.jpg",
+            "src/img/wikihow cri.jpg",
         ],
         nivelExtrano: 9
     },
@@ -180,9 +178,6 @@ const entradasDiario = [
             "Ya cuando acabé todo mi quehacer me puse a jugar y estaba Ian así que lo visité y jugamos, me contó que conoció a unos chicos raros JAJA, un gringo y una chica de México que se querían pero la barrera del idioma los importunaba o algo así, me pidió que fuera con él para que el tipo dejara de sospechar de él, ya que la chica lo buscaba y pues dije que estaba bien, me parece divertido, ya después estuvimos platicando y le mostré mis fotos, me dice que soy muy bueno JAJA, y nos tomamos fotitos con glow, de hecho mañana nos tomaremos más, supongo que una de beso para que lo dejen de buscar JAJA, quiero decirte que nuestra fotito es más valiosa mi niña, nos la pasamos bien platicando.",
             "Hoy casi no te pensé pq mi mente se mantuvo ocupada, pero eso no quita que te extrañe muchísimo, te amo mi niña, ya puedo usar emojis JAJA, de ahora en adelante los usaré más, no modifico los anteriores porque quiero que sean realmente de ese día️️️️",
         ],
-        imagenes: [
-            "src/img/fotos con ian.jpg",
-        ],
         nivelExtrano: 4
     },
     {
@@ -199,7 +194,8 @@ const entradasDiario = [
         ],
         imagenes: [
             "src/img/beso con ian.jpg",
-            "src/img/invitacion a la posada.jpg",
+            "src/img/posada.jpg",
+            "src/img/ian0",
         ],
         nivelExtrano: 9
     },
@@ -239,8 +235,8 @@ const entradasDiario = [
         ],
         imagenes: [
             "src/img/paqete equivocado.jpg",
-            "src/img/ser bonita pero soy vato.jpg",
-            "src/img/bug de michael jackson.jpg",
+            "src/img/bonita vato.jepg",
+            "src/img/maicol.png",
         ],
         nivelExtrano: 5
     },
@@ -311,7 +307,7 @@ const entradasDiario = [
             "Sé que me necesitas solo aguanta más mi niña.",
         ],
         imagenes: [
-            "src/img/manu en la combi chistosa.jpg",
+            "src/img/manu.jpg",
         ],
         nivelExtrano: 9
     },
@@ -345,7 +341,7 @@ const entradasDiario = [
             "TE AMO MI NIÑA PRECIOSA, ERES LA MÁS BELLA QUE HAY, AÚN TE ESPERO",
         ],
         imagenes: [
-            "src/img/los tres sanrio.jpg",
+            "src/img/sanrio.jpg",
         ],
         nivelExtrano: 5
     },
@@ -427,7 +423,7 @@ const entradasDiario = [
             "Te amo muchísimo mi niña, espero que estés bien, me encantaría hablar aunque sea media hora contigo.",
         ],
         imagenes: [
-            "src/img/foto cybertruck.jpg",
+            "src/img/cybertruck.jpg",
         ],
         nivelExtrano: 5
     },
@@ -447,7 +443,7 @@ const entradasDiario = [
             "Aún espero mi niña, aunque ya lo sabes, después de todo te esperaría hasta el fin del mundo.",
         ],
         imagenes: [
-            "src/img/gato babeando.jpg",
+            "src/img/anto gato.jpg",
         ],
         nivelExtrano: 9
     },
@@ -468,9 +464,11 @@ const entradasDiario = [
             "Espero que estés bien mi niña, sé que es difícil, pero solo quiero pedirte que no te rindas, hagamos de nuestra historia de amor algo bonito y completo, TE AMO️️️️️",
         ],
         imagenes: [
-            "src/img/la ropa en hato.jpg",
-            "src/img/anto dormida en brazos.jpg",
-            "src/img/eremicion palabra.jpg",
+            "src/img/anto ropa1.jpeg",
+            "src/img/anto ropa2.jpeg",
+            "src/img/anto ropa3.jpeg",
+            "src/img/anto.jpg",
+            "src/img/eremicion.jpg",
         ],
         nivelExtrano: 7
     },
