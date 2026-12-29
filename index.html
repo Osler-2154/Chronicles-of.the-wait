@@ -52,9 +52,18 @@
             <!-- 2. INTERIOR DEL LIBRO -->
             <section class="book-interior" id="book-interior">
                 <!-- Índice lateral ordenado (Página izquierda) -->
-                <aside class="book-index">
-                    <h3>Índice de días</h3>
-                    <p class="index-note">Ordenado día por día para ti</p>
+                <aside class="book-index" id="book-index">
+                    <div class="index-header">
+                        <div class="index-titles">
+                            <h3>Índice de días</h3>
+                            <p class="index-note">Ordenado día por día para ti</p>
+                        </div>
+                        <!-- Botón para plegar/desplegar el índice (visible en celular) -->
+                        <button id="index-toggle" class="index-toggle" type="button" aria-expanded="true" aria-controls="chapter-list">
+                            <span class="index-toggle-text">Ocultar</span>
+                            <span class="index-toggle-icon" aria-hidden="true">▴</span>
+                        </button>
+                    </div>
                     <ul class="chapter-list" id="chapter-list">
                         <!-- Se llena automáticamente desde entradas.js -->
                     </ul>
@@ -103,6 +112,12 @@
         </div>
     </main>
 
+    <!-- Visor de fotos a pantalla completa (para ver las imágenes en grande) -->
+    <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Visor de imágenes">
+        <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Cerrar imagen">✕</button>
+        <img id="lightbox-img" src="" alt="Recuerdo ampliado">
+    </div>
+
     <!-- Cargamos primero tus textos y luego la lógica del libro -->
     <script src="entradas/entradas.js"></script>
     <script>
@@ -121,10 +136,21 @@
         const prevBtn = document.getElementById('prev-page');
         const nextBtn = document.getElementById('next-page');
 
+        const bookIndexEl = document.getElementById('book-index');
+        const indexToggleBtn = document.getElementById('index-toggle');
+        const indexToggleText = indexToggleBtn.querySelector('.index-toggle-text');
+        const indexToggleIcon = indexToggleBtn.querySelector('.index-toggle-icon');
+        const mobileIndexQuery = window.matchMedia('(max-width: 768px)');
+        const lightboxEl = document.getElementById('lightbox');
+        const lightboxImgEl = document.getElementById('lightbox-img');
+        const lightboxCloseBtn = document.getElementById('lightbox-close');
+
         // --- 1. EVENTOS DE LA PORTADA Y MODO OSCURO (Siempre activos) ---
         openBtn.addEventListener('click', () => {
             book.classList.add('is-open');
             closeBtn.classList.remove('hidden');
+            // En celular el libro se abre con el índice plegado para dejar espacio a la lectura
+            colapsarIndiceEnMovil();
         });
 
         closeBtn.addEventListener('click', () => {
@@ -143,6 +169,46 @@
             localStorage.setItem('temaDiario', newTheme);
             themeBtn.textContent = newTheme === 'light' ? '🌸 Modo Oscuro' : '☀️ Modo Claro';
         });
+
+        // --- 1.5 ÍNDICE PLEGABLE (para que ocupe menos espacio en celular) ---
+        function actualizarBotonIndice() {
+            const colapsado = mobileIndexQuery.matches && bookIndexEl.classList.contains('is-collapsed');
+            indexToggleBtn.setAttribute('aria-expanded', String(!colapsado));
+            indexToggleText.textContent = colapsado ? 'Mostrar' : 'Ocultar';
+            indexToggleIcon.textContent = colapsado ? '▾' : '▴';
+        }
+
+        function colapsarIndiceEnMovil() {
+            if (mobileIndexQuery.matches) {
+                bookIndexEl.classList.add('is-collapsed');
+            }
+            actualizarBotonIndice();
+        }
+
+        indexToggleBtn.addEventListener('click', () => {
+            bookIndexEl.classList.toggle('is-collapsed');
+            actualizarBotonIndice();
+        });
+
+        // En celular el índice empieza contraído; en PC siempre queda visible
+        if (mobileIndexQuery.matches) {
+            bookIndexEl.classList.add('is-collapsed');
+        }
+        actualizarBotonIndice();
+
+        const alCambiarTamano = (evento) => {
+            if (evento.matches) {
+                bookIndexEl.classList.add('is-collapsed');
+            } else {
+                bookIndexEl.classList.remove('is-collapsed');
+            }
+            actualizarBotonIndice();
+        };
+        if (mobileIndexQuery.addEventListener) {
+            mobileIndexQuery.addEventListener('change', alCambiarTamano);
+        } else if (mobileIndexQuery.addListener) {
+            mobileIndexQuery.addListener(alCambiarTamano);
+        }
 
         // --- 2. CARGA DE LAS ENTRADAS DEL DIARIO ---
         // Verificamos si entradas.js se cargó bien; si no, mostramos un aviso amigable
@@ -178,6 +244,10 @@ function generarIndice() {
                 }
                 
                 li.addEventListener('click', () => {
+                    // En celular, al elegir un día se pliega el índice para dejar ver la lectura
+                    if (mobileIndexQuery.matches) {
+                        colapsarIndiceEnMovil();
+                    }
                     mostrarEntrada(i);
                 });
                 
@@ -219,18 +289,23 @@ function generarIndice() {
 
             // 4. Mostrar una o varias imágenes si existen
             imageBoxEl.innerHTML = '';
+            imageBoxEl.classList.remove('has-multiple');
             // Acepta "imagenes" (varias fotos) o "imagen" (una foto o una lista de fotos)
             const imagenesRaw = entrada.imagenes ?? entrada.imagen ?? [];
             const listaImagenes = (Array.isArray(imagenesRaw) ? imagenesRaw : [imagenesRaw]).flat();
             const imagenesValidas = listaImagenes.filter(img => typeof img === 'string' && img.trim() !== '');
 
             if (imagenesValidas.length > 0) {
-                imagenesValidas.forEach(ruta => {
+                imagenesValidas.forEach((ruta, i) => {
                     const img = document.createElement('img');
                     img.src = ruta;
-                    img.alt = "Recuerdo del día";
+                    img.alt = `Recuerdo del día ${i + 1}`;
+                    img.loading = 'lazy';
+                    img.addEventListener('click', () => abrirLightbox(ruta, img.alt));
                     imageBoxEl.appendChild(img);
                 });
+                // Con 2 o más fotos se muestra una galería en cuadrícula
+                imageBoxEl.classList.toggle('has-multiple', imagenesValidas.length > 1);
                 imageBoxEl.classList.remove('hidden');
             } else {
                 imageBoxEl.classList.add('hidden');
@@ -269,6 +344,30 @@ function generarIndice() {
 
         nextBtn.addEventListener('click', () => {
             if (indiceActual < listaEntradas.length - 1) mostrarEntrada(indiceActual + 1);
+        });
+
+        // --- VISOR DE FOTOS A PANTALLA COMPLETA ---
+        function abrirLightbox(ruta, textoAlt) {
+            lightboxImgEl.src = ruta;
+            lightboxImgEl.alt = textoAlt || 'Recuerdo ampliado';
+            lightboxEl.classList.remove('hidden');
+            document.body.classList.add('lightbox-open');
+        }
+
+        function cerrarLightbox() {
+            lightboxEl.classList.add('hidden');
+            lightboxImgEl.src = '';
+            document.body.classList.remove('lightbox-open');
+        }
+
+        lightboxCloseBtn.addEventListener('click', cerrarLightbox);
+        lightboxEl.addEventListener('click', (evento) => {
+            if (evento.target === lightboxEl) cerrarLightbox();
+        });
+        document.addEventListener('keydown', (evento) => {
+            if (evento.key === 'Escape' && !lightboxEl.classList.contains('hidden')) {
+                cerrarLightbox();
+            }
         });
 
         // Inicializar el libro al cargar

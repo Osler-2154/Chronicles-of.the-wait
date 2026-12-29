@@ -250,6 +250,16 @@ body {
     margin-bottom: 20px;
 }
 
+/* Encabezado del índice (en PC se ve igual que siempre) */
+.index-header {
+    display: block;
+}
+
+/* El botón para plegar el índice solo aparece en celular */
+.index-toggle {
+    display: none;
+}
+
 .chapter-list {
     list-style: none;
     display: flex;
@@ -306,18 +316,7 @@ body {
     font-size: 1.05rem;
 }
 
-/* Adaptación para celulares */
-@media (max-width: 768px) {
-    .book-container, .book-container.is-open {
-        width: 100%;
-        height: auto;
-        min-height: 550px;
-    }
-    .book-interior {
-        position: relative;
-        grid-template-columns: 1fr;
-    }
-}
+/* La adaptación para celulares está al final del archivo */
 /* Ajustes de la página para mantener los botones abajo */
 .book-page {
     display: flex;
@@ -338,6 +337,13 @@ body {
     border: 6px solid #ffffff;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
     object-fit: cover;
+    cursor: zoom-in;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.entry-image-container img:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
 }
 
 /* Botones de Día Anterior / Día Siguiente */
@@ -378,6 +384,88 @@ body {
     gap: 12px;
     justify-content: center;
     margin: 20px 0;
+}
+
+.entry-image-container.has-multiple {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: stretch;
+}
+
+.entry-image-container.has-multiple img {
+    width: 100%;
+    height: 165px;
+    max-height: none;
+}
+
+/* Si hay una cantidad impar de fotos (3, 5...), la última ocupa todo el ancho */
+.entry-image-container.has-multiple img:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    height: 185px;
+}
+
+/* El contenedor de fotos vacío no debe ocupar espacio */
+.entry-image-container.hidden {
+    display: none;
+}
+
+/* --- VISOR DE FOTOS A PANTALLA COMPLETA (LIGHTBOX) --- */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(24, 12, 18, 0.88);
+    backdrop-filter: blur(4px);
+    cursor: zoom-out;
+}
+
+.lightbox.hidden {
+    display: none;
+}
+
+.lightbox img {
+    max-width: min(94vw, 1000px);
+    max-height: 86vh;
+    border-radius: 12px;
+    border: 6px solid #ffffff;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+    object-fit: contain;
+    background: #1c1117;
+    cursor: default;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.lightbox-close:hover {
+    background: rgba(255, 255, 255, 0.32);
+    transform: scale(1.05);
+}
+
+body.lightbox-open {
+    overflow: hidden;
 }
 
 /* --- MEDIDOR DE "TE EXTRAÑO" --- */
@@ -465,4 +553,332 @@ body {
 @keyframes heartBeat {
     0%, 100% { transform: scale(1); }
     50% { transform: scale(1.15); }
+}
+
+/* ============================================================
+   ADAPTACIÓN PARA CELULARES Y PANTALLAS PEQUEÑAS
+   (La vista de escritorio de arriba se conserva intacta)
+   ============================================================ */
+@media (max-width: 768px) {
+    body {
+        padding: 60px 14px 24px;
+        justify-content: flex-start;
+    }
+
+    .book-stage {
+        width: 100%;
+        margin: auto 0;
+    }
+
+    /* Barra superior más compacta */
+    .top-controls {
+        top: 10px;
+        right: 10px;
+        left: 10px;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .btn-control {
+        padding: 7px 12px;
+        font-size: 0.78rem;
+    }
+
+    /* Portada: libro proporcional al ancho del celular */
+    .book-container {
+        width: 100%;
+        max-width: 520px;
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 0.7;
+    }
+
+    .book-container.is-open {
+        width: 100%;
+        max-width: 520px;
+        height: auto;
+        aspect-ratio: auto;
+    }
+
+    .book-cover {
+        padding: 20px 20px 20px 34px;
+    }
+
+    .book-spine {
+        width: 20px;
+    }
+
+    .cover-frame {
+        padding: 24px 16px;
+        border-radius: 10px;
+    }
+
+    .cover-badge {
+        font-size: 0.68rem;
+        letter-spacing: 1px;
+        padding: 4px 12px;
+        margin-bottom: 18px;
+    }
+
+    .book-title {
+        font-size: clamp(1.65rem, 7.2vw, 2.1rem);
+    }
+
+    .book-subtitle {
+        font-size: 1.05rem;
+    }
+
+    .cover-divider {
+        margin: 16px 0;
+        font-size: 1.2rem;
+    }
+
+    .cover-dedication {
+        font-size: 0.86rem;
+        line-height: 1.55;
+        margin-bottom: 24px;
+    }
+
+    .btn-open {
+        padding: 12px 26px;
+        font-size: 0.95rem;
+    }
+
+    /* Interior: una sola columna; el índice se puede plegar */
+    .book-interior {
+        position: absolute;
+        inset: 0;
+        grid-template-columns: 1fr;
+        border-width: 2px;
+        border-radius: 14px;
+    }
+
+    .book-container.is-open .book-interior {
+        position: relative;
+        inset: auto;
+    }
+
+    .book-index {
+        padding: 14px 16px;
+        border-right: none;
+        border-bottom: 2px dashed rgba(255, 71, 126, 0.25);
+        overflow: visible;
+    }
+
+    .index-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .book-index h3 {
+        font-size: 1.12rem;
+        margin-bottom: 2px;
+    }
+
+    .index-note {
+        font-size: 0.76rem;
+        margin-bottom: 0;
+    }
+
+    .index-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+        padding: 7px 13px;
+        border-radius: 20px;
+        border: 1.5px solid var(--accent);
+        background: var(--page-bg);
+        color: var(--accent);
+        font-family: inherit;
+        font-size: 0.78rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .index-toggle:hover,
+    .index-toggle:active {
+        background: var(--accent);
+        color: #ffffff;
+    }
+
+    .index-toggle-icon {
+        font-size: 0.85em;
+        line-height: 1;
+    }
+
+    .book-index .chapter-list {
+        margin-top: 12px;
+        gap: 8px;
+    }
+
+    .chapter-list li {
+        padding: 9px 12px;
+        font-size: 0.86rem;
+    }
+
+    /* Índice contraído: solo queda la barra con el botón */
+    .book-index.is-collapsed {
+        padding: 12px 16px;
+    }
+
+    .book-index.is-collapsed .index-note,
+    .book-index.is-collapsed .chapter-list {
+        display: none;
+    }
+
+    .book-index.is-collapsed h3 {
+        margin-bottom: 0;
+    }
+
+    /* Página de lectura */
+    .book-page {
+        padding: 20px 18px 22px;
+    }
+
+    .page-header {
+        font-size: 0.78rem;
+        padding-bottom: 8px;
+        margin-bottom: 16px;
+    }
+
+    .entry-title {
+        font-size: 1.42rem;
+        margin-bottom: 14px;
+        line-height: 1.25;
+    }
+
+    .entry-content p {
+        font-size: 0.94rem;
+        line-height: 1.7;
+        margin-bottom: 12px;
+    }
+
+    .entry-image-container {
+        margin: 14px 0;
+        gap: 8px;
+    }
+
+    .entry-image-container img {
+        max-height: 200px;
+        border-width: 5px;
+    }
+
+    .entry-image-container.has-multiple {
+        gap: 8px;
+    }
+
+    .entry-image-container.has-multiple img {
+        height: 118px;
+    }
+
+    .entry-image-container.has-multiple img:last-child:nth-child(odd) {
+        height: 140px;
+    }
+
+    .miss-you-meter {
+        margin-top: 18px;
+        padding: 12px 14px;
+        border-radius: 14px;
+    }
+
+    .meter-header {
+        margin-bottom: 8px;
+    }
+
+    .meter-title {
+        font-size: 0.85rem;
+    }
+
+    .meter-badge {
+        font-size: 0.72rem;
+        padding: 3px 10px;
+    }
+
+    .meter-hearts {
+        margin-bottom: 8px;
+        padding: 0 2px;
+    }
+
+    .heart {
+        font-size: 1.12rem;
+    }
+
+    .page-navigation {
+        gap: 8px;
+        padding-top: 14px;
+        margin-top: 16px;
+    }
+
+    .btn-nav {
+        padding: 8px 13px;
+        font-size: 0.8rem;
+    }
+
+    /* Visor de fotos en celular */
+    .lightbox {
+        padding: 12px;
+    }
+
+    .lightbox img {
+        max-width: 96vw;
+        max-height: 82vh;
+        border-width: 4px;
+        border-radius: 10px;
+    }
+
+    .lightbox-close {
+        top: 10px;
+        right: 10px;
+        width: 38px;
+        height: 38px;
+    }
+}
+
+/* Celulares compactos (pantallas de 380px o menos) */
+@media (max-width: 380px) {
+    body {
+        padding: 58px 10px 20px;
+    }
+
+    .book-cover {
+        padding: 16px 16px 16px 28px;
+    }
+
+    .book-spine {
+        width: 16px;
+    }
+
+    .cover-frame {
+        padding: 18px 12px;
+    }
+
+    .book-page {
+        padding: 16px 14px 18px;
+    }
+
+    .book-index {
+        padding: 12px 14px;
+    }
+
+    .book-index.is-collapsed {
+        padding: 10px 14px;
+    }
+
+    .entry-content p {
+        font-size: 0.9rem;
+    }
+
+    .heart {
+        font-size: 1rem;
+    }
+
+    .btn-nav {
+        padding: 7px 10px;
+        font-size: 0.76rem;
+    }
 }

@@ -34,3 +34,15 @@ Edita `entradas/entradas.js` y agrega un objeto dentro de `entradasDiario`:
 ```
 
 Las rutas de las imágenes deben empezar con `src/img/` (todo en minúsculas excepto el nombre exacto del archivo, respetando mayúsculas y espacios).
+
+Para varias fotos en el mismo día, agrega todas las rutas dentro de la lista `imagenes` (o `imagen`):
+
+```js
+imagenes: [
+    "src/img/foto-1.jpg",
+    "src/img/foto-2.jpg",
+    "src/img/foto-3.jpg"
+],
+```
+
+Se acomodan automáticamente en una galería de cuadrícula y, al tocar cualquiera, se abre en grande a pantalla completa. En el celular el índice de días se puede plegar con el botón "Mostrar / Ocultar".
