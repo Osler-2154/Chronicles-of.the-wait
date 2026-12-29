@@ -410,6 +410,45 @@ body {
     display: none;
 }
 
+/* Aviso para fotos que todavía no se agregan a src/img/ */
+.image-placeholder {
+    width: 100%;
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 12px 14px;
+    border: 2px dashed rgba(255, 71, 126, 0.35);
+    border-radius: 10px;
+    background: rgba(255, 133, 162, 0.08);
+    color: var(--text-main);
+    font-size: 0.82rem;
+    line-height: 1.35;
+    text-align: center;
+}
+
+.image-placeholder-icon {
+    font-size: 1.35rem;
+    line-height: 1;
+}
+
+.image-placeholder small {
+    font-size: 0.7rem;
+    opacity: 0.65;
+    word-break: break-word;
+}
+
+.entry-image-container.has-multiple .image-placeholder {
+    height: 165px;
+}
+
+.entry-image-container.has-multiple .image-placeholder:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    height: 185px;
+}
+
 /* --- VISOR DE FOTOS A PANTALLA COMPLETA (LIGHTBOX) --- */
 .lightbox {
     position: fixed;
@@ -777,6 +816,20 @@ body.lightbox-open {
     }
 
     .entry-image-container.has-multiple img:last-child:nth-child(odd) {
+        height: 140px;
+    }
+
+    .image-placeholder {
+        min-height: 110px;
+        padding: 10px;
+        font-size: 0.76rem;
+    }
+
+    .entry-image-container.has-multiple .image-placeholder {
+        height: 118px;
+    }
+
+    .entry-image-container.has-multiple .image-placeholder:last-child:nth-child(odd) {
         height: 140px;
     }
 

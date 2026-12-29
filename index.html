@@ -233,7 +233,11 @@ function generarIndice() {
             chapterListEl.innerHTML = '';
             listaEntradas.forEach((entrada, i) => {
                 const li = document.createElement('li');
-                li.textContent = `Día ${entrada.dia}: ${entrada.titulo}`;
+                // Si el día no tiene título, en el índice se muestra su fecha
+                const detalleDia = entrada.titulo || entrada.fecha || '';
+                li.textContent = detalleDia
+                    ? `Día ${entrada.dia}: ${detalleDia}`
+                    : `Día ${entrada.dia}`;
                 
                 // Si coincide con el índice actual, pintamos directo y ponemos la clase
                 if (i === Number(indiceActual)) {
@@ -261,6 +265,26 @@ function generarIndice() {
             }
         }
 
+        // Aviso visual cuando una foto todavía no se ha agregado a src/img/
+        function crearAvisoFotoPendiente(ruta) {
+            const aviso = document.createElement('div');
+            aviso.className = 'image-placeholder';
+
+            const icono = document.createElement('span');
+            icono.className = 'image-placeholder-icon';
+            icono.setAttribute('aria-hidden', 'true');
+            icono.textContent = '📷';
+
+            const texto = document.createElement('span');
+            texto.textContent = 'Foto pendiente';
+
+            const nombre = document.createElement('small');
+            nombre.textContent = ruta.split('/').pop();
+
+            aviso.append(icono, texto, nombre);
+            return aviso;
+        }
+
         function mostrarEntrada(index) {
             // 1. PRIMERO actualizamos el número e iluminamos el índice (así nunca falla)
             indiceActual = Number(index);
@@ -274,6 +298,7 @@ function generarIndice() {
             pageNumberEl.textContent = `Día ${String(entrada.dia).padStart(2, '0')}`;
             pageDateEl.textContent = entrada.fecha || '';
             entryTitleEl.textContent = entrada.titulo || '';
+            entryTitleEl.classList.toggle('hidden', !entrada.titulo);
 
             // 3. Actualizar párrafos (blindado por si "contenido" no es un arreglo o está vacío)
             entryContentEl.innerHTML = '';
@@ -301,6 +326,9 @@ function generarIndice() {
                     img.src = ruta;
                     img.alt = `Recuerdo del día ${i + 1}`;
                     img.loading = 'lazy';
+                    img.addEventListener('error', () => {
+                        img.replaceWith(crearAvisoFotoPendiente(ruta));
+                    });
                     img.addEventListener('click', () => abrirLightbox(ruta, img.alt));
                     imageBoxEl.appendChild(img);
                 });

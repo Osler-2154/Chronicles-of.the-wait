@@ -14,6 +14,9 @@ Una vez publicada con GitHub Pages, la dirección es:
 - `entradas/entradas.js`: los textos de cada día, sus fotos y el nivel de "te extraño".
 - `src/css/indexstyle.css`: estilos y modo oscuro.
 - `src/img/`: imágenes del diario.
+- `FOTOS_PENDIENTES.md`: lista de las fotos que menciona el diario y cuáles ya están en `src/img/`.
+
+Si un día no tiene `titulo`, en el índice se muestra la fecha en su lugar. Si una foto todavía no está en `src/img/`, la página muestra un recuadro de "Foto pendiente" con el nombre exacto que debe tener el archivo.
 
 ## Cómo agregar un día nuevo
 
