@@ -7,8 +7,8 @@
     <!-- Tipografías limpias y estilo libro desde Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
     
-    <!-- NOTA: Si index.html está en la carpeta principal, usa "src/css/indexstyle.css" (sin los dos puntos iniciales) -->
-    <link rel="stylesheet" href="../src/css/indexstyle.css">
+    <!-- Hoja de estilos (ruta relativa a la raíz del sitio) -->
+    <link rel="stylesheet" href="src/css/indexstyle.css">
 </head>
 <body>
 
@@ -104,8 +104,7 @@
     </main>
 
     <!-- Cargamos primero tus textos y luego la lógica del libro -->
-    <!-- NOTA: Si index.html está en la carpeta principal, cámbialo a "entradas/entradas.js" -->
-    <script src="../entradas/entradas.js"></script>
+    <script src="entradas/entradas.js"></script>
     <script>
         const book = document.getElementById('book');
         const openBtn = document.getElementById('open-book-btn');
@@ -154,8 +153,8 @@
                 fecha: "Revisa la ruta de entradas.js",
                 titulo: "No se encontró el archivo entradas.js",
                 contenido: [
-                    "El libro funciona bien, pero el navegador no encontró '../entradas/entradas.js'.",
-                    "Si tu archivo index.html está en la carpeta principal del proyecto, quita los dos puntos del inicio en el script: usa src='entradas/entradas.js'."
+                    "El libro funciona bien, pero el navegador no encontró 'entradas/entradas.js'.",
+                    "Asegúrate de que entradas.js esté dentro de la carpeta 'entradas', junto al index.html."
                 ],
                 imagenes: [],
                 nivelExtrano: 10
@@ -220,10 +219,10 @@ function generarIndice() {
 
             // 4. Mostrar una o varias imágenes si existen
             imageBoxEl.innerHTML = '';
-            const listaImagenes = Array.isArray(entrada.imagenes) 
-                ? entrada.imagenes 
-                : (entrada.imagen ? [entrada.imagen] : []);
-            const imagenesValidas = listaImagenes.filter(img => img && img.trim() !== '');
+            // Acepta "imagenes" (varias fotos) o "imagen" (una foto o una lista de fotos)
+            const imagenesRaw = entrada.imagenes ?? entrada.imagen ?? [];
+            const listaImagenes = (Array.isArray(imagenesRaw) ? imagenesRaw : [imagenesRaw]).flat();
+            const imagenesValidas = listaImagenes.filter(img => typeof img === 'string' && img.trim() !== '');
 
             if (imagenesValidas.length > 0) {
                 imagenesValidas.forEach(ruta => {

@@ -51,7 +51,7 @@ const entradasDiario = [
             "Casi lloro en el camino a la uni, pero me logré tranquilizar; ahorita de noche sí lloré mucho, te extraño mucho."
 
         ],
-        imagen: ["../src/img/foto mia-1.jpg"],
+        imagen: ["src/img/Foto mia-1.jpg"],
         nivelExtrano: 10
     },
     {
