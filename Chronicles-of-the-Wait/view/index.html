@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronicles of the Wait | Crónicas de la espera</title>
+    <!-- Tipografías limpias y estilo libro desde Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- NOTA: Si index.html está en la carpeta principal, usa "src/css/indexstyle.css" (sin los dos puntos iniciales) -->
+    <link rel="stylesheet" href="../src/css/indexstyle.css">
+</head>
+<body>
+
+    <!-- Botón superior para cambiar entre Colores Brillantes (Claro) y Modo Oscuro -->
+    <header class="top-controls">
+        <button id="theme-toggle" class="btn-control" aria-label="Cambiar tema">
+            🌸 Modo Oscuro
+        </button>
+        <button id="close-book" class="btn-control hidden">
+            📖 Volver a la portada
+        </button>
+    </header>
+
+    <!-- Contenedor principal con perspectiva 3D para la animación -->
+    <main class="book-stage">
+        <div class="book-container" id="book">
+
+            <!-- 1. PORTADA DEL LIBRO (Lo primero que se ve) -->
+            <section class="book-cover" id="book-cover">
+                <div class="book-spine"></div>
+                
+                <div class="cover-frame">
+                    <span class="cover-badge">Para ti, con todo mi amor</span>
+                    
+                    <h1 class="book-title">Chronicles of the Wait</h1>
+                    <h2 class="book-subtitle">Crónicas de la espera</h2>
+                    
+                    <div class="cover-divider">♥</div>
+                    
+                    <p class="cover-dedication">
+                        Cada uno de mis días guardados en estas páginas,<br>
+                        esperando el momento de volver a escucharte cantar.
+                    </p>
+
+                    <button id="open-book-btn" class="btn-open">
+                        Abrir diario ✨
+                    </button>
+                </div>
+            </section>
+
+            <!-- 2. INTERIOR DEL LIBRO -->
+            <section class="book-interior" id="book-interior">
+                <!-- Índice lateral ordenado (Página izquierda) -->
+                <aside class="book-index">
+                    <h3>Índice de días</h3>
+                    <p class="index-note">Ordenado día por día para ti</p>
+                    <ul class="chapter-list" id="chapter-list">
+                        <!-- Se llena automáticamente desde entradas.js -->
+                    </ul>
+                </aside>
+
+                <!-- Hoja de lectura (Página derecha) -->
+                <article class="book-page">
+                    <div>
+                        <header class="page-header">
+                            <span class="page-number" id="page-number">Día 01</span>
+                            <time class="page-date" id="page-date">Fecha</time>
+                        </header>
+
+                        <h3 class="entry-title" id="entry-title">Título</h3>
+                        
+                        <div class="entry-content" id="entry-content">
+                            <!-- El texto del día se carga aquí -->
+                        </div>
+
+                        <!-- Contenedor único para una o varias fotos del día -->
+                        <div class="entry-image-container hidden" id="entry-image-box"></div>
+
+                        <!-- Medidor de "Te extraño" (1 al 10) -->
+                        <div class="miss-you-meter" id="miss-you-box">
+                            <div class="meter-header">
+                                <span class="meter-title">Nivel de "te extraño"</span>
+                                <span class="meter-badge" id="meter-score">10 / 10</span>
+                            </div>
+                            <!-- Fila de 10 corazones -->
+                            <div class="meter-hearts" id="meter-hearts"></div>
+                            <!-- Barra de progreso -->
+                            <div class="meter-bar-bg">
+                                <div class="meter-bar-fill" id="meter-bar-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botones para pasar de página como en un libro -->
+                    <footer class="page-navigation">
+                        <button id="prev-page" class="btn-nav">← Día anterior</button>
+                        <button id="next-page" class="btn-nav">Día siguiente →</button>
+                    </footer>
+                </article>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Cargamos primero tus textos y luego la lógica del libro -->
+    <!-- NOTA: Si index.html está en la carpeta principal, cámbialo a "entradas/entradas.js" -->
+    <script src="../entradas/entradas.js"></script>
+    <script>
+        const book = document.getElementById('book');
+        const openBtn = document.getElementById('open-book-btn');
+        const closeBtn = document.getElementById('close-book');
+        const themeBtn = document.getElementById('theme-toggle');
+        const htmlEl = document.documentElement;
+
+        const chapterListEl = document.getElementById('chapter-list');
+        const pageNumberEl = document.getElementById('page-number');
+        const pageDateEl = document.getElementById('page-date');
+        const entryTitleEl = document.getElementById('entry-title');
+        const entryContentEl = document.getElementById('entry-content');
+        const imageBoxEl = document.getElementById('entry-image-box');
+        const prevBtn = document.getElementById('prev-page');
+        const nextBtn = document.getElementById('next-page');
+
+        // --- 1. EVENTOS DE LA PORTADA Y MODO OSCURO (Siempre activos) ---
+        openBtn.addEventListener('click', () => {
+            book.classList.add('is-open');
+            closeBtn.classList.remove('hidden');
+        });
+
+        closeBtn.addEventListener('click', () => {
+            book.classList.remove('is-open');
+            closeBtn.classList.add('hidden');
+        });
+
+        const temaGuardado = localStorage.getItem('temaDiario') || 'light';
+        htmlEl.setAttribute('data-theme', temaGuardado);
+        themeBtn.textContent = temaGuardado === 'light' ? '🌸 Modo Oscuro' : '☀️ Modo Claro';
+
+        themeBtn.addEventListener('click', () => {
+            const currentTheme = htmlEl.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            htmlEl.setAttribute('data-theme', newTheme);
+            localStorage.setItem('temaDiario', newTheme);
+            themeBtn.textContent = newTheme === 'light' ? '🌸 Modo Oscuro' : '☀️ Modo Claro';
+        });
+
+        // --- 2. CARGA DE LAS ENTRADAS DEL DIARIO ---
+        // Verificamos si entradas.js se cargó bien; si no, mostramos un aviso amigable
+        const listaEntradas = (typeof entradasDiario !== 'undefined' && entradasDiario.length > 0) 
+            ? entradasDiario 
+            : [{
+                dia: 1,
+                fecha: "Revisa la ruta de entradas.js",
+                titulo: "No se encontró el archivo entradas.js",
+                contenido: [
+                    "El libro funciona bien, pero el navegador no encontró '../entradas/entradas.js'.",
+                    "Si tu archivo index.html está en la carpeta principal del proyecto, quita los dos puntos del inicio en el script: usa src='entradas/entradas.js'."
+                ],
+                imagenes: [],
+                nivelExtrano: 10
+            }];
+
+        let indiceActual = parseInt(localStorage.getItem('ultimoDiaLeido')) || 0;
+        if (indiceActual >= listaEntradas.length) indiceActual = 0;
+
+function generarIndice() {
+            chapterListEl.innerHTML = '';
+            listaEntradas.forEach((entrada, i) => {
+                const li = document.createElement('li');
+                li.textContent = `Día ${entrada.dia}: ${entrada.titulo}`;
+                
+                // Si coincide con el índice actual, pintamos directo y ponemos la clase
+                if (i === Number(indiceActual)) {
+                    li.classList.add('active');
+                    li.style.backgroundColor = 'var(--cover-bg)';
+                    li.style.color = '#ffffff';
+                    li.style.fontWeight = '600';
+                }
+                
+                li.addEventListener('click', () => {
+                    mostrarEntrada(i);
+                });
+                
+                chapterListEl.appendChild(li);
+            });
+
+            // Bajar el scroll del índice automáticamente al día activo
+            const itemActivo = chapterListEl.querySelector('li.active');
+            if (itemActivo) {
+                itemActivo.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        function mostrarEntrada(index) {
+            // 1. PRIMERO actualizamos el número e iluminamos el índice (así nunca falla)
+            indiceActual = Number(index);
+            localStorage.setItem('ultimoDiaLeido', indiceActual);
+            generarIndice();
+
+            const entrada = listaEntradas[indiceActual];
+            if (!entrada) return;
+
+            // 2. Actualizar encabezados
+            pageNumberEl.textContent = `Día ${String(entrada.dia).padStart(2, '0')}`;
+            pageDateEl.textContent = entrada.fecha || '';
+            entryTitleEl.textContent = entrada.titulo || '';
+
+            // 3. Actualizar párrafos (blindado por si "contenido" no es un arreglo o está vacío)
+            entryContentEl.innerHTML = '';
+            const parrafos = Array.isArray(entrada.contenido) 
+                ? entrada.contenido 
+                : (entrada.contenido ? [entrada.contenido] : []);
+
+            parrafos.forEach(parrafo => {
+                const p = document.createElement('p');
+                p.textContent = parrafo;
+                entryContentEl.appendChild(p);
+            });
+
+            // 4. Mostrar una o varias imágenes si existen
+            imageBoxEl.innerHTML = '';
+            const listaImagenes = Array.isArray(entrada.imagenes) 
+                ? entrada.imagenes 
+                : (entrada.imagen ? [entrada.imagen] : []);
+            const imagenesValidas = listaImagenes.filter(img => img && img.trim() !== '');
+
+            if (imagenesValidas.length > 0) {
+                imagenesValidas.forEach(ruta => {
+                    const img = document.createElement('img');
+                    img.src = ruta;
+                    img.alt = "Recuerdo del día";
+                    imageBoxEl.appendChild(img);
+                });
+                imageBoxEl.classList.remove('hidden');
+            } else {
+                imageBoxEl.classList.add('hidden');
+            }
+
+            // 5. Actualizar Medidor de "Te extraño" (1 al 10)
+            const nivel = entrada.nivelExtrano ?? 10;
+            const scoreEl = document.getElementById('meter-score');
+            const barFillEl = document.getElementById('meter-bar-fill');
+            const heartsContainer = document.getElementById('meter-hearts');
+
+            scoreEl.textContent = `${nivel} / 10`;
+            barFillEl.style.width = `${(nivel / 10) * 100}%`;
+
+            heartsContainer.innerHTML = '';
+            for (let i = 1; i <= 10; i++) {
+                const heart = document.createElement('span');
+                heart.textContent = '♥';
+                heart.className = i <= nivel ? 'heart filled' : 'heart empty';
+                if (nivel === 10 && i <= nivel) {
+                    heart.classList.add('pulse-max');
+                }
+                heart.style.animationDelay = `${i * 0.05}s`;
+                heartsContainer.appendChild(heart);
+            }
+
+            // 6. Botones Anterior / Siguiente
+            prevBtn.disabled = (indiceActual === 0);
+            nextBtn.disabled = (indiceActual === listaEntradas.length - 1);
+        }
+
+        // Eventos para cambiar de página con los botones inferiores
+        prevBtn.addEventListener('click', () => {
+            if (indiceActual > 0) mostrarEntrada(indiceActual - 1);
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (indiceActual < listaEntradas.length - 1) mostrarEntrada(indiceActual + 1);
+        });
+
+        // Inicializar el libro al cargar
+        generarIndice();
+        mostrarEntrada(indiceActual);
+    </script>
+</body>
+</html>
